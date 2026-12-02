@@ -1,0 +1,15 @@
+flowchart TD
+    A["Open registration"] --> B["Complete registration form"]
+    B --> C{"Required fields complete?"}
+    C -- No --> D["Show validation error"] --> B
+    C -- Yes --> E{"Active student record?"}
+    E -- No --> F["Show identity validation error"] --> B
+    E -- Yes --> G{"Email available?"}
+    G -- No --> H["Show duplicate email error"] --> B
+    G -- Yes --> I["Create pending account"]
+    I --> J["Send activation email"]
+    J --> K["Student opens activation link"]
+    K --> L{"Activation request valid?"}
+    L -- No --> M["Show activation failure"]
+    L -- Yes --> N["Activate account"]
+    N --> O["Redirect to sign-in"]

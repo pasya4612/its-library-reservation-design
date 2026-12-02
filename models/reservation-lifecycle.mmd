@@ -1,0 +1,15 @@
+stateDiagram-v2
+    [*] --> Pending: Submit request
+    Pending --> Rejected: Staff rejects request
+    Pending --> Approved: Staff validates
+    Pending --> Cancelled: Student cancels
+    Approved --> Cancelled: Student cancels
+    Approved --> Expired: Pickup deadline passed
+    Approved --> Loaned: Staff verifies receipt
+    Loaned --> Returned: Return by deadline
+    Loaned --> FineDue: Late return
+    FineDue --> Returned: Fine paid
+    Rejected --> [*]
+    Cancelled --> [*]
+    Expired --> [*]
+    Returned --> [*]

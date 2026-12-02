@@ -1,0 +1,35 @@
+sequenceDiagram
+    actor Student
+    participant UI as Web UI
+    participant DB as Reservation system
+    participant Email as Email service
+    Student->>UI: Submit registration form
+    UI->>DB: Validate required fields
+    alt Required fields incomplete
+        DB-->>UI: Validation error
+        UI-->>Student: Request corrections
+    else Fields valid
+        DB->>DB: Verify active student record
+        alt Not an active student
+            DB-->>UI: Student record invalid
+        else Student record valid
+            DB->>DB: Check email uniqueness
+            alt Email already registered
+                DB-->>UI: Duplicate email
+            else New account
+                DB->>DB: Create pending account
+                DB->>Email: Request activation email
+                Email-->>Student: Activation link
+                DB-->>UI: Registration pending
+                Student->>UI: Open activation link
+                UI->>DB: Verify activation request
+                alt Request expired or invalid
+                    DB-->>UI: Activation unavailable
+                else Valid activation
+                    DB->>DB: Set account active
+                    DB-->>UI: Account activated
+                    UI-->>Student: Show sign-in page
+                end
+            end
+        end
+    end
